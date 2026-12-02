@@ -47,7 +47,7 @@ details.q{background:#fff;border:1px solid var(--line);border-radius:14px;paddin
 .fbar{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}.fbar button{flex:none;font:700 14px Cairo,sans-serif;border:1px solid var(--line);background:#fff;color:var(--navy);padding:8px 15px;border-radius:99px;cursor:pointer}.fbar button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .pagehead{background:linear-gradient(135deg,#041b14,#123d2e);color:#fff;padding:30px 0 26px}.pagehead h1{color:#fff;font-size:clamp(24px,5.4vw,36px)}.pagehead p{color:#cfe0d6;margin:0 0 14px}
 .sbox.lt{box-shadow:none;border:1px solid #ffffff30;background:#fff}
-.art{max-width:780px;margin:auto;padding:0 18px 20px}.art h1{font-size:clamp(24px,5.4vw,34px);margin:.4rem 0 .6rem}.art h2{font-size:22px;margin-top:1.6rem}.art h3{font-size:18.5px;margin-top:1.2rem}.art p,.art li{font-size:17.5px}
+.art p,.art li{overflow-wrap:anywhere}.art{max-width:780px;margin:auto;padding:0 18px 20px}.art h1{font-size:clamp(24px,5.4vw,34px);margin:.4rem 0 .6rem}.art h2{font-size:22px;margin-top:1.6rem}.art h3{font-size:18.5px;margin-top:1.2rem}.art p,.art li{font-size:17.5px}
 .art blockquote{border-right:4px solid var(--gold);background:#faf7ee;padding:.7rem 1rem;margin:1rem 0;border-radius:8px}
 .art a{color:var(--navy2);text-decoration:underline;text-decoration-color:var(--gold)}
 .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--muted);margin-bottom:10px}
