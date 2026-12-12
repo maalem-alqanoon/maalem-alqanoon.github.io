@@ -184,6 +184,7 @@
     permit: 'Minister of Labour Decree No. 279 of 2025, Articles 18 to 23 (fees collected electronically in the foreigner\u2019s name).',
     res: 'The office’s current figures, subject to change: a government fee of USD 150, a service fee of USD 75 and a legal fee of USD 20. They are the office’s figures, not a published decree, and the licence may not exceed one year.',
     resassess: 'Investment-linked residence is priced case by case on the documents; there is no fixed figure.',
+    restour: 'No figure is published here: the tourist residence fee is assessed at filing by the Passports, Immigration and Nationality Administration, and it is not the same as the figures quoted for temporary residence for non-tourism purposes.',
     poa: 'Real Estate Registration and Notarisation Department, published fee for a general power of attorney in cases: EGP 30 plus EGP 1 for the Bar.',
     poaassess: 'A power of attorney executed abroad is authenticated through the consular route; the mission sets its own fees.',
     court: 'Fees Law No. 90 of 1944, Article 1: proportional court fee of 2% up to EGP 250, 3% up to EGP 2,000, 4% up to EGP 4,000 and 5% above that, calculated on the value of the claim.',
@@ -228,7 +229,7 @@
   var INPUTS = {
     property: '<div class="grid"><div><label for="area">Area in square metres</label><input id="area" type="number" min="10" max="100000" value="120" inputmode="numeric"></div><div><label for="price">Contract price in EGP</label><input id="price" type="number" min="10000" step="10000" value="3000000" inputmode="numeric"></div></div>',
     company: '<div class="grid"><div class="full"><label for="cap">Issued capital in EGP</label><input id="cap" type="number" min="1000" step="10000" value="100000" inputmode="numeric"></div></div>',
-    residence: '<div class="grid"><div class="full"><p style="margin:0;color:#5d6a63">The figures below are the office’s current figures for a temporary residence application, not a published decree. The licence may not exceed one year, so the figure is per application.</p></div></div>',
+    residence: '<div class="grid"><div class="full"><p style="margin:0;color:#5d6a63">The figures below are the office’s current figures for a temporary residence application for non-tourism purposes, not a published decree. Tourist residence is not included: its fee is assessed at filing. The licence may not exceed one year, so the figure is per application.</p></div></div>',
     permit: '<div class="grid"><div><label for="pyear">Permit year (1 = first application)</label><input id="pyear" type="number" min="1" max="20" value="1" inputmode="numeric"></div><div><label for="card">Card</label><select id="card"><option value="300">New permit card (EGP 300)</option><option value="500">Replacement card (EGP 500)</option></select></div></div>',
     poa: '<div class="grid"><div class="full"><label for="mobile">Execution</label><select id="mobile"><option value="0">At a notary office (EGP 31)</option><option value="500">Mobile notary car (adds EGP 500)</option></select></div></div>',
     cheque: '<div class="grid"><div class="full"><label for="claim">Value of the claim in EGP</label><input id="claim" type="number" min="1000" step="1000" value="150000" inputmode="numeric"></div></div>'
@@ -275,6 +276,7 @@
       html += row('Legal fee', usd(20), SRC.res);
       html += '<tr class="tot"><td>Temporary residence, per application (the licence may not exceed one year)</td><td class="n">' + usd(245) + '</td></tr>';
       html += '<tr class="assess"><td>Investment-linked residence<span class="srcline">' + SRC.resassess + '</span></td><td class="n">assessed on the documents</td></tr>';
+      html += '<tr class="assess"><td>Tourist residence<span class="srcline">' + SRC.restour + '</span></td><td class="n">assessed at filing</td></tr>';
       html = '<div class="res"><h3>Temporary residence</h3><table>' + html + '</table></div>';
     }
     else if (p === 'permit'){
