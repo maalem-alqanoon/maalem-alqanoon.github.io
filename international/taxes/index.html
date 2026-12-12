@@ -79,15 +79,22 @@
   footer a{color:#ecd48f;text-decoration:none}
   footer .row{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
 </style>
+<style id="sticky-nav">
+.top{position:sticky;top:0;z-index:60;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.top nav{row-gap:6px}
+.top nav a.site{color:#ecd48f}
+@media(max-width:700px){
+ .top{padding:9px 0}
+ .top .brand{font-size:1rem}
+ .top nav{font-size:.88rem;gap:10px}
+ .top nav .hide-sm{display:none}
+}
+</style>
 </head>
 <body>
 <div class="top"><div class="wrap">
   <a class="brand" href="/international/"><i>&#9878;</i> Maalem Al-Qanoon</a>
-  <nav><a href="/international/">Home</a>
-      <a href="/international/#services">Services</a>
-      <a href="/international/consult/">Consultation</a>
-      <a href="/international/privacy/">Privacy</a>
-      <a href="/international/ar/" class="langbtn">العربية</a></nav>
+  <nav><a href="/international/">Home</a> <a class="hide-sm" href="/international/#services">Services</a> <a href="/international/#guides">Guides</a> <a class="hide-sm" href="/international/#tools">Tools</a> <a class="hide-sm" href="/international/faq/">FAQ</a> <a href="/international/consult/">Consultation</a> <a class="langbtn" href="/international/ar/">العربية</a> <a class="site" href="/">Arabic site</a></nav>
 </div></div>
 <div class="wrap">
 <div class="crumb"><a href="/">Home</a> / <a href="/international/">International</a> / Taxes</div>
@@ -141,7 +148,7 @@
 <li>Real Property Tax Law No. 196 of 2008, Articles 9, 18 and 27, and the implementing rules on assessment, exemption applications, objection within 60 days, the EGP 50 security and the two annual instalments.</li>
 <li>Stamp Duty Law No. 111 of 1980, as amended, on transfers of securities and banking transactions.</li>
 <li>Egyptian Tax Authority, International Tax Department: procedure for pre-approval of tax treaty relief.</li>
-<li>Deloitte, Egypt Tax Highlights 2026 (updated June 2026), for the consolidated 2026 rates and thresholds.</li></ol></div>
+<li>Deloitte, Egypt Tax Highlights 2026 (updated June 2026), for the consolidated 2026 rates and thresholds. The salary table on this page is summarised from that secondary source; the Tax Authority’s own table governs and should be checked before a return is filed.</li></ol></div>
 <p class="meta" style="margin-top:14px">Last reviewed: 12 December 2026</p>
 <div class="cta">
   <h2>Talk to us about your matter</h2>

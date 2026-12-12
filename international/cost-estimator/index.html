@@ -79,15 +79,22 @@
   footer a{color:#ecd48f;text-decoration:none}
   footer .row{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
 </style>
+<style id="sticky-nav">
+.top{position:sticky;top:0;z-index:60;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.top nav{row-gap:6px}
+.top nav a.site{color:#ecd48f}
+@media(max-width:700px){
+ .top{padding:9px 0}
+ .top .brand{font-size:1rem}
+ .top nav{font-size:.88rem;gap:10px}
+ .top nav .hide-sm{display:none}
+}
+</style>
 </head>
 <body>
 <div class="top"><div class="wrap">
   <a class="brand" href="/international/"><i>&#9878;</i> Maalem Al-Qanoon</a>
-  <nav><a href="/international/">Home</a>
-      <a href="/international/#services">Services</a>
-      <a href="/international/consult/">Consultation</a>
-      <a href="/international/privacy/">Privacy</a>
-      <a href="/international/ar/" class="langbtn">العربية</a></nav>
+  <nav><a href="/international/">Home</a> <a class="hide-sm" href="/international/#services">Services</a> <a href="/international/#guides">Guides</a> <a class="hide-sm" href="/international/#tools">Tools</a> <a class="hide-sm" href="/international/faq/">FAQ</a> <a href="/international/consult/">Consultation</a> <a class="langbtn" href="/international/ar/">العربية</a> <a class="site" href="/">Arabic site</a></nav>
 </div></div>
 <div class="wrap">
 <div class="crumb"><a href="/">Home</a> / <a href="/international/">International</a> / Cost Estimator</div>
@@ -99,7 +106,7 @@
   <select id="proc">
     <option value="property">Buying and registering a property</option>
     <option value="company">Forming a company</option>
-    <option value="residence">Residence renewal</option>
+    <option value="residence">Temporary residence</option>
     <option value="permit">Work permit</option>
     <option value="poa">Power of attorney</option>
     <option value="cheque">Claim on a cheque or a debt</option>
@@ -111,7 +118,7 @@
 <div id="out" aria-live="polite"></div>
 
 <h2>Where the figures come from</h2>
-<p>Every amount in the result carries its own source line. The rules behind them are: the transfer tax at 2.5 per cent of the disposal value under Article 42 of the Income Tax Law No. 91 of 2005, as amended by Law No. 151 of 2026; the fixed registration fee by area published by the Real Estate Registration and Notarisation Department; the General Authority for Investment and Free Zones fee table in its 2026 investor services guide; the work permit fees fixed by Minister of Labour Decree No. 279 of 2025; the notarisation fee for a case power of attorney published by the Real Estate Registration and Notarisation Department; the temporary residence fee published in December 2026; and the proportional court fee in Article 1 of the Fees Law No. 90 of 1944.</p>
+<p>Every amount in the result carries its own source line. The rules behind them are: the transfer tax at 2.5 per cent of the disposal value under Article 42 of the Income Tax Law No. 91 of 2005, as amended by Law No. 151 of 2026; the fixed registration fee by area published by the Real Estate Registration and Notarisation Department; the General Authority for Investment and Free Zones fee table in its 2026 investor services guide; the work permit fees fixed by Minister of Labour Decree No. 279 of 2025; the notarisation fee for a case power of attorney published by the Real Estate Registration and Notarisation Department; the residence figures, which are the office’s current figures rather than a published decree; and the proportional court fee in Article 1 of the Fees Law No. 90 of 1944.</p>
 
 <h2>What the estimate does not include</h2>
 <ul>
@@ -136,7 +143,6 @@
 
 <h2>Related pages</h2>
 <div class="rel">
-<a href="/international/property/">Property &amp; Real Estate Law<span>The rules that decide what the purchase costs and what it requires.</span></a>
 <a href="/international/company/">Company Formation &amp; Investment<span>The forms, the licences and the fees that follow them.</span></a>
 <a href="/international/work-permits/">Work Permits<span>The fee schedule and the conditions in full.</span></a>
 <a href="/international/faq/">Frequently Asked Questions<span>Short sourced answers across all six areas.</span></a>
@@ -171,13 +177,13 @@
 
   var SRC = {
     tax: 'Income Tax Law No. 91 of 2005, Article 42 (2.5% of the disposal value, no cap); Law No. 151 of 2026, in force 29 July 2026 (payment within 60 days, contract value as the basis unless the authority proves otherwise).',
-    reg: 'Real Estate Registration and Notarisation Department, fee table published 6 July 2026 under Law No. 114 of 1946 as amended by Law No. 9 of 2022: a fixed fee by area, not a percentage of the price.',
+    reg: 'Real Estate Registration and Notarisation Department: the fixed fee by area currently applied under Law No. 114 of 1946 as amended by Law No. 9 of 2022, not a percentage of the price.',
     regassess: 'Law No. 114 of 1946 as amended (Article 24 and the executive regulations): request fee, publication, survey and administrative charges assessed by the registry at filing.',
     gafi: 'GAFI investor services guide 2026, company incorporation fee table, column for Law No. 72 of 2017.',
     gafi2: 'GAFI investor services guide 2026, same table, column for Law No. 159 of 1981.',
     permit: 'Minister of Labour Decree No. 279 of 2025, Articles 18 to 23 (fees collected electronically in the foreigner\u2019s name).',
-    res: 'Temporary residence fee of EGP 5,503.10 per year published 12 December 2026, citing the Minister of Interior residence decisions; the licence may not exceed one year.',
-    resassess: 'Residence fees for the property, investor and family categories follow Minister of Interior Decision No. 977 of 2023 and later decisions; the amount is assessed at the counter.',
+    res: 'The office’s current figures, subject to change: a government fee of USD 150, a service fee of USD 75 and a legal fee of USD 20. They are the office’s figures, not a published decree, and the licence may not exceed one year.',
+    resassess: 'Investment-linked residence is priced case by case on the documents; there is no fixed figure.',
     poa: 'Real Estate Registration and Notarisation Department, published fee for a general power of attorney in cases: EGP 30 plus EGP 1 for the Bar.',
     poaassess: 'A power of attorney executed abroad is authenticated through the consular route; the mission sets its own fees.',
     court: 'Fees Law No. 90 of 1944, Article 1: proportional court fee of 2% up to EGP 250, 3% up to EGP 2,000, 4% up to EGP 4,000 and 5% above that, calculated on the value of the claim.',
@@ -222,7 +228,7 @@
   var INPUTS = {
     property: '<div class="grid"><div><label for="area">Area in square metres</label><input id="area" type="number" min="10" max="100000" value="120" inputmode="numeric"></div><div><label for="price">Contract price in EGP</label><input id="price" type="number" min="10000" step="10000" value="3000000" inputmode="numeric"></div></div>',
     company: '<div class="grid"><div class="full"><label for="cap">Issued capital in EGP</label><input id="cap" type="number" min="1000" step="10000" value="100000" inputmode="numeric"></div></div>',
-    residence: '<div class="grid"><div class="full"><label for="years">Number of years requested</label><input id="years" type="number" min="1" max="10" value="1" inputmode="numeric"></div></div>',
+    residence: '<div class="grid"><div class="full"><p style="margin:0;color:#5d6a63">The figures below are the office’s current figures for a temporary residence application, not a published decree. The licence may not exceed one year, so the figure is per application.</p></div></div>',
     permit: '<div class="grid"><div><label for="pyear">Permit year (1 = first application)</label><input id="pyear" type="number" min="1" max="20" value="1" inputmode="numeric"></div><div><label for="card">Card</label><select id="card"><option value="300">New permit card (EGP 300)</option><option value="500">Replacement card (EGP 500)</option></select></div></div>',
     poa: '<div class="grid"><div class="full"><label for="mobile">Execution</label><select id="mobile"><option value="0">At a notary office (EGP 31)</option><option value="500">Mobile notary car (adds EGP 500)</option></select></div></div>',
     cheque: '<div class="grid"><div class="full"><label for="claim">Value of the claim in EGP</label><input id="claim" type="number" min="1000" step="1000" value="150000" inputmode="numeric"></div></div>'
@@ -263,13 +269,13 @@
       html = '<div class="res"><h3>Forming a company</h3><table>' + html + '</table></div>';
     }
     else if (p === 'residence'){
-      var years = Number(document.getElementById('years').value || 1);
-      var fee = 5503.10 * years;
-      total = fee;
-      html += row('Temporary residence fee, ' + years + ' year' + (years > 1 ? 's' : ''), money2(fee), SRC.res);
-      html += '<tr class="assess"><td>Property, investor and family categories, and the residence card<span class="srcline">' + SRC.resassess + '</span></td><td class="n">assessed at counter</td></tr>';
-      html += '<tr class="tot"><td>Published official fee</td><td class="n">' + money2(total) + '</td></tr>';
-      html = '<div class="res"><h3>Residence renewal</h3><table>' + html + '</table></div>';
+      var usd = function(n){ return 'USD ' + n.toLocaleString('en-US',{maximumFractionDigits:0}); };
+      html += row('Government fee', usd(150), SRC.res);
+      html += row('Service fee', usd(75), SRC.res);
+      html += row('Legal fee', usd(20), SRC.res);
+      html += '<tr class="tot"><td>Temporary residence, per application (the licence may not exceed one year)</td><td class="n">' + usd(245) + '</td></tr>';
+      html += '<tr class="assess"><td>Investment-linked residence<span class="srcline">' + SRC.resassess + '</span></td><td class="n">assessed on the documents</td></tr>';
+      html = '<div class="res"><h3>Temporary residence</h3><table>' + html + '</table></div>';
     }
     else if (p === 'permit'){
       var yr = Number(document.getElementById('pyear').value || 1);
