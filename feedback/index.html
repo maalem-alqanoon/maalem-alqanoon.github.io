@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رأيك يهمنا — معالم القانون</title>
+<meta name="description" content="قل لنا إيه اللي كنت بتدور عليه ومش لاقيته، وقيّم الموقع. بدون تسجيل دخول.">
+<meta name="robots" content="noindex,follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--green:#123f2f;--gold:#b8912f;--ink:#1d2b26;--line:#dcd8cc;--bg:#f7f5ee}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Tajawal',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.8}
+  .wrap{max-width:720px;margin:0 auto;padding:24px 18px 64px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+  .brand{font-family:'Cairo',sans-serif;font-weight:800;color:var(--green);font-size:1.25rem;text-decoration:none}
+  .brand i{color:var(--gold);font-style:normal}
+  .lang{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-family:inherit;font-weight:600;color:var(--green)}
+  h1{font-family:'Cairo',sans-serif;color:var(--green);font-size:1.5rem;margin:6px 0 4px}
+  .lead{color:#4d5a54;margin:0 0 18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+  .card h2{font-family:'Cairo',sans-serif;color:var(--green);font-size:1.1rem;margin:0 0 4px}
+  .card .sub{color:#6b7770;font-size:.92rem;margin:0 0 10px}
+  label{display:block;font-weight:600;margin:12px 0 4px;color:var(--green)}
+  .hint{font-weight:400;color:#6b7770;font-size:.9rem}
+  input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:1rem;background:#fff;color:var(--ink)}
+  textarea{min-height:110px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:2px solid rgba(184,145,47,.45);border-color:var(--gold)}
+  .stars{display:inline-flex;gap:6px;direction:ltr;margin:6px 0 2px}
+  .stars button{background:#fff;border:1px solid var(--line);border-radius:10px;width:46px;height:46px;font-size:1.4rem;line-height:1;cursor:pointer;color:#c9c3b1}
+  .stars button.on{color:var(--gold);border-color:var(--gold);background:#fdf8e9}
+  .stars button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:620px){.row{grid-template-columns:1fr}}
+  button.submit{margin-top:16px;width:100%;background:var(--green);color:#fff;border:0;border-radius:12px;padding:13px;font-family:'Cairo',sans-serif;font-weight:700;font-size:1rem;cursor:pointer}
+  button.submit[disabled]{opacity:.6;cursor:progress}
+  .err{color:#a3271f;font-size:.92rem;margin-top:6px;min-height:1.2em}
+  .ok{background:#eef3ef;border:1px solid #bcd2c4;border-radius:12px;padding:16px;text-align:center;color:var(--green);font-weight:600}
+  .foot{margin-top:18px;font-size:.85rem;color:#6b7770;text-align:center}
+  [hidden]{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="/"><i>⚖</i> <span data-i18n="brand">معالم القانون</span></a>
+    <button class="lang" id="langBtn" type="button">English</button>
+  </div>
+
+  <h1 data-i18n="title">رأيك يهمنا</h1>
+  <p class="lead" data-i18n="lead">دقيقتين من وقتك تساعدنا نضيف اللي ناقص. مفيش تسجيل دخول، ومفيش بيانات بتتبعت لأي جهة خارجية.</p>
+
+  <div class="card">
+    <h2 data-i18n="rate_title">قيّم الموقع</h2>
+    <p class="sub" data-i18n="rate_sub">خمس نجوم = تجربة ممتازة. التقييم مجهول.</p>
+    <form id="rateForm" novalidate>
+      <div class="stars" id="stars" role="group" aria-label="التقييم من 1 إلى 5">
+        <button type="button" data-v="1" aria-label="1">★</button>
+        <button type="button" data-v="2" aria-label="2">★</button>
+        <button type="button" data-v="3" aria-label="3">★</button>
+        <button type="button" data-v="4" aria-label="4">★</button>
+        <button type="button" data-v="5" aria-label="5">★</button>
+      </div>
+      <label for="rateComment" data-i18n="rate_comment">تعليق <span class="hint" data-i18n="optional">(اختياري)</span></label>
+      <textarea id="rateComment" maxlength="500" style="min-height:80px"></textarea>
+      <div class="err" id="rateErr" role="alert"></div>
+      <button class="submit" id="rateBtn" type="submit" data-i18n="rate_send">أرسل التقييم</button>
+    </form>
+    <div class="ok" id="rateOk" hidden data-i18n="rate_ok">شكرًا لتقييمك.</div>
+  </div>
+
+  <div class="card">
+    <h2 data-i18n="fb_title">كنت بتدور على إيه ومش لاقيته؟</h2>
+    <p class="sub" data-i18n="fb_sub">اكتب اللي ناقص أو اقتراحك، وإحنا بنراجع كل الرسائل.</p>
+    <form id="fbForm" novalidate>
+      <label for="kind" data-i18n="fb_kind">نوع الرسالة</label>
+      <select id="kind">
+        <option value="missing" data-i18n="k_missing">حاجة كنت بتدور عليها ومش لاقيها</option>
+        <option value="suggestion" data-i18n="k_suggestion">اقتراح تطوير</option>
+        <option value="problem" data-i18n="k_problem">مشكلة في صفحة</option>
+      </select>
+      <label for="message" data-i18n="fb_msg">رسالتك</label>
+      <textarea id="message" maxlength="1500" required></textarea>
+      <div class="row">
+        <div>
+          <label for="fbName" data-i18n="fb_name">الاسم <span class="hint" data-i18n="optional2">(اختياري)</span></label>
+          <input id="fbName" maxlength="80" autocomplete="name">
+        </div>
+        <div>
+          <label for="fbContact" data-i18n="fb_contact">وسيلة تواصل <span class="hint" data-i18n="optional3">(اختياري)</span></label>
+          <input id="fbContact" maxlength="120" placeholder="واتساب أو بريد">
+        </div>
+      </div>
+      <div class="err" id="fbErr" role="alert"></div>
+      <button class="submit" id="fbBtn" type="submit" data-i18n="fb_send">أرسل</button>
+    </form>
+    <div class="ok" id="fbOk" hidden data-i18n="fb_ok">وصلتنا. شكرًا إنك ساعدتنا نحسّن الموقع.</div>
+  </div>
+
+  <p class="foot" data-i18n="foot">معالم القانون — محاماة واستشارات قانونية · 6 أكتوبر، الجيزة · 01515659071</p>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { firebaseConfig, FEEDBACK, RATINGS } from "/assets/firebase-consult.js";
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const T = {
+  ar: {
+    brand:'معالم القانون', title:'رأيك يهمنا',
+    lead:'دقيقتين من وقتك تساعدنا نضيف اللي ناقص. مفيش تسجيل دخول، ومفيش بيانات بتتبعت لأي جهة خارجية.',
+    rate_title:'قيّم الموقع', rate_sub:'خمس نجوم = تجربة ممتازة. التقييم مجهول.',
+    rate_comment:'تعليق', optional:'(اختياري)', rate_send:'أرسل التقييم', rate_ok:'شكرًا لتقييمك.',
+    fb_title:'كنت بتدور على إيه ومش لاقيته؟', fb_sub:'اكتب اللي ناقص أو اقتراحك، وإحنا بنراجع كل الرسائل.',
+    fb_kind:'نوع الرسالة', k_missing:'حاجة كنت بتدور عليها ومش لاقيها', k_suggestion:'اقتراح تطوير', k_problem:'مشكلة في صفحة',
+    fb_msg:'رسالتك', fb_name:'الاسم', optional2:'(اختياري)', fb_contact:'وسيلة تواصل', optional3:'(اختياري)',
+    fb_send:'أرسل', fb_ok:'وصلتنا. شكرًا إنك ساعدتنا نحسّن الموقع.',
+    foot:'معالم القانون — محاماة واستشارات قانونية · 6 أكتوبر، الجيزة · 01515659071',
+    e_stars:'اختار تقييم من 1 إلى 5 الأول.', e_msg:'اكتب رسالة من 5 حروف على الأقل.',
+    e_fail:'تعذّر الإرسال. حاول تاني.'
+  },
+  en: {
+    brand:'Maalem Al-Qanoon', title:'Your feedback matters',
+    lead:'Two minutes of your time helps us add what is missing. No sign-in, and nothing is sent to third parties.',
+    rate_title:'Rate the website', rate_sub:'Five stars = excellent. Ratings are anonymous.',
+    rate_comment:'Comment', optional:'(optional)', rate_send:'Send rating', rate_ok:'Thanks for rating.',
+    fb_title:'What were you looking for and could not find?', fb_sub:'Tell us what is missing or suggest an improvement. We read every message.',
+    fb_kind:'Message type', k_missing:'Something I looked for and could not find', k_suggestion:'Improvement suggestion', k_problem:'A problem on a page',
+    fb_msg:'Your message', fb_name:'Name', optional2:'(optional)', fb_contact:'Contact', optional3:'(optional)',
+    fb_send:'Send', fb_ok:'Received. Thank you for helping us improve the site.',
+    foot:'Maalem Al-Qanoon — Law & Legal Consultancy · 6th of October, Giza · 01515659071',
+    e_stars:'Pick a rating from 1 to 5 first.', e_msg:'Write at least 5 characters.',
+    e_fail:'Could not send. Try again.'
+  }
+};
+
+let lang = 'ar';
+const $ = (s) => document.querySelector(s);
+const page = location.pathname;
+
+function applyLang(next) {
+  lang = next;
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (t[k]) el.textContent = t[k];
+  });
+  $('#langBtn').textContent = lang === 'ar' ? 'English' : 'العربية';
+  $('#rateErr').textContent = '';
+  $('#fbErr').textContent = '';
+  $('#fbContact').placeholder = lang === 'ar' ? 'واتساب أو بريد' : 'WhatsApp or email';
+}
+
+$('#langBtn').addEventListener('click', () => applyLang(lang === 'ar' ? 'en' : 'ar'));
+const qs = new URLSearchParams(location.search);
+if (qs.get('lang') === 'en') applyLang('en');
+
+let stars = 0;
+const starBtns = [...document.querySelectorAll('#stars button')];
+function paint(n) { starBtns.forEach(b => b.classList.toggle('on', Number(b.dataset.v) <= n)); }
+starBtns.forEach(b => {
+  b.addEventListener('click', () => { stars = Number(b.dataset.v); paint(stars); $('#rateErr').textContent = ''; });
+});
+
+$('#rateForm').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const t = T[lang];
+  if (!stars) { $('#rateErr').textContent = t.e_stars; return; }
+  const btn = $('#rateBtn');
+  btn.disabled = true;
+  try {
+    await addDoc(collection(db, RATINGS), {
+      stars,
+      comment: $('#rateComment').value.trim().slice(0, 500),
+      page: String(page).slice(0, 200),
+      createdAt: serverTimestamp()
+    });
+    $('#rateForm').hidden = true;
+    $('#rateOk').hidden = false;
+  } catch (e) {
+    console.error(e);
+    $('#rateErr').textContent = t.e_fail;
+    btn.disabled = false;
+  }
+});
+
+$('#fbForm').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const t = T[lang];
+  const msg = $('#message').value.trim();
+  if (msg.length < 5) { $('#fbErr').textContent = t.e_msg; return; }
+  const btn = $('#fbBtn');
+  btn.disabled = true;
+  try {
+    await addDoc(collection(db, FEEDBACK), {
+      kind: $('#kind').value,
+      message: msg.slice(0, 1500),
+      name: $('#fbName').value.trim().slice(0, 80),
+      contact: $('#fbContact').value.trim().slice(0, 120),
+      page: String(page).slice(0, 200),
+      status: 'new',
+      createdAt: serverTimestamp()
+    });
+    $('#fbForm').hidden = true;
+    $('#fbOk').hidden = false;
+  } catch (e) {
+    console.error(e);
+    $('#fbErr').textContent = t.e_fail;
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>

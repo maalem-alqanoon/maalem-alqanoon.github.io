@@ -15,3 +15,14 @@ export const STATUS_LABELS = {
   ar: { new: 'جديد', reviewing: 'قيد المراجعة', replied: 'تم الرد', closed: 'مغلق' },
   en: { new: 'New', reviewing: 'Under review', replied: 'Replied', closed: 'Closed' }
 };
+
+export const FEEDBACK = 'feedback';
+export const RATINGS = 'ratings';
+export const FEEDBACK_STATUS = {
+  ar: { new: 'جديد', inprogress: 'قيد التنفيذ', done: 'تم' },
+  en: { new: 'New', inprogress: 'In progress', done: 'Done' }
+};
+export const FEEDBACK_KINDS = {
+  ar: { missing: 'كنت بدور عليه ومش لاقيه', suggestion: 'اقتراح تطوير', problem: 'مشكلة في صفحة' },
+  en: { missing: 'Looked for, not found', suggestion: 'Improvement', problem: 'Page problem' }
+};
