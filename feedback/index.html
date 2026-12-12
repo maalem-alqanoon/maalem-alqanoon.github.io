@@ -109,6 +109,10 @@ import { firebaseConfig, FEEDBACK, RATINGS } from "/assets/firebase-consult.js";
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+// إشعار داخلي للوحة الإدارة (رقم المرجع فقط) — لا يغيّر أي شيء يراه الزائر
+const NOTIFY_URL = 'https://script.google.com/macros/s/AKfycbxzezgNxbzaGnMhLP8zTXPFy2N4DQZSCGvr52hAiGH3_lBo4AfF3NEXr_O7avVSMihU/exec';
+function notifyRef(ref){ try{ fetch(NOTIFY_URL,{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({ref:ref})}); }catch(e){} }
+
 
 const T = {
   ar: {
@@ -210,6 +214,7 @@ $('#fbForm').addEventListener('submit', async (ev) => {
     });
     $('#fbForm').hidden = true;
     $('#fbOk').hidden = false;
+    notifyRef('FB-' + Date.now().toString(36) + Math.random().toString(36).slice(2,6));
   } catch (e) {
     console.error(e);
     $('#fbErr').textContent = t.e_fail;

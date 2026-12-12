@@ -173,6 +173,10 @@ import { firebaseConfig, COLLECTION, COUNTERS } from "/assets/firebase-consult.j
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+// إشعار داخلي للوحة الإدارة (رقم المرجع فقط) — لا يغيّر أي شيء يراه الزائر
+const NOTIFY_URL = 'https://script.google.com/macros/s/AKfycbxzezgNxbzaGnMhLP8zTXPFy2N4DQZSCGvr52hAiGH3_lBo4AfF3NEXr_O7avVSMihU/exec';
+function notifyRef(ref){ try{ fetch(NOTIFY_URL,{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({ref:ref})}); }catch(e){} }
+
 const $ = (s) => document.querySelector(s);
 const L = document.documentElement.lang === 'ar' ? {
   name: 'اكتب الاسم (حرفان على الأقل).', desc: 'اكتب وصفًا لا يقل عن 10 أحرف.',
@@ -225,6 +229,7 @@ $('#f').addEventListener('submit', async (ev) => {
       return refNo;
     });
     $('#refNum').textContent = ref;
+    notifyRef(ref);
     $('#waLink').href = 'https://wa.me/201515659071?text=' + encodeURIComponent(L.wa + ref);
     $('#f').hidden = true;
     $('#ok').hidden = false;

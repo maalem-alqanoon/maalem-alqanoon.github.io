@@ -149,6 +149,10 @@ import { firebaseConfig, COLLECTION, COUNTERS } from "/assets/firebase-consult.j
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+// إشعار داخلي للوحة الإدارة (رقم المرجع فقط) — لا يغيّر أي شيء يراه الزائر
+const NOTIFY_URL = 'https://script.google.com/macros/s/AKfycbxzezgNxbzaGnMhLP8zTXPFy2N4DQZSCGvr52hAiGH3_lBo4AfF3NEXr_O7avVSMihU/exec';
+function notifyRef(ref){ try{ fetch(NOTIFY_URL,{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({ref:ref})}); }catch(e){} }
+
 
 const T = {
   ar: {
@@ -252,6 +256,7 @@ $('#f').addEventListener('submit', async (ev) => {
     });
 
     $('#refNum').textContent = ref;
+    notifyRef(ref);
     const msg = lang === 'ar'
       ? 'السلام عليكم، أرسلت طلب استشارة من الموقع والرقم المرجعي ' + ref
       : 'Hello, I submitted a consultation request from the website. Reference ' + ref;
