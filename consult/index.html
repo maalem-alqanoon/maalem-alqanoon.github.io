@@ -19,6 +19,10 @@
   .lang{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-family:inherit;font-weight:600;color:var(--green)}
   h1{font-family:'Cairo',sans-serif;color:var(--green);font-size:1.6rem;margin:6px 0 4px}
   .lead{color:#4d5a54;margin:0 0 18px}
+  .pay{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#fdf8e9;border:1px solid var(--gold);border-radius:14px;padding:14px 16px;margin:0 0 18px}
+  .pay p{margin:0;flex:1 1 240px;font-weight:700;color:var(--green);line-height:1.7}
+  .pay .wabtn{background:#128c7e;color:#fff;text-decoration:none;padding:10px 18px;border-radius:999px;font-weight:700;white-space:nowrap}
+  .pay .wabtn:hover{background:#0e6f64}
   form{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   @media(max-width:620px){.row{grid-template-columns:1fr}}
@@ -50,6 +54,11 @@
 
   <h1 data-i18n="title">طلب استشارة قانونية</h1>
   <p class="lead" data-i18n="lead">املأ البيانات التالية، وسنتواصل معك على وسيلة التواصل التي تختارها. الحقول المطلوبة معلَّمة.</p>
+
+  <div class="pay">
+    <p data-i18n="pay_note">استشارة الأجانب مدفوعة — ١٥٠٠ جنيه مصري، والدفع بيتفق عليه على واتساب</p>
+    <a class="wabtn" href="https://wa.me/201515659071" target="_blank" rel="noopener" data-i18n="pay_btn">واتساب: 01515659071</a>
+  </div>
 
   <form id="f" novalidate>
     <div class="row">
@@ -149,6 +158,7 @@ const T = {
     l_email:'البريد الإلكتروني', l_language:'اللغة المفضلة', l_service:'نوع الخدمة', l_contact:'وسيلة التواصل المفضلة',
     l_desc:'وصف مختصر للطلب', hint_desc:'(بدون أرقام هوية أو بيانات جوازات)',
     l_consent:'أوافق على استخدام بياناتي للتواصل معي بخصوص هذا الطلب، وفق', l_privacy:'سياسة الخصوصية',
+    pay_note:'استشارة الأجانب مدفوعة — ١٥٠٠ جنيه مصري، والدفع بيتفق عليه على واتساب', pay_btn:'واتساب: 01515659071',
     send:'إرسال الطلب', ok_title:'تم إرسال طلبك', ok_body:'احتفظ بالرقم المرجعي التالي للمتابعة:',
     ok_wa:'متابعة على واتساب', foot:'معالم القانون — محاماة واستشارات قانونية · 6 أكتوبر، الجيزة · 01515659071',
     opt_ar:'العربية', opt_en:'الإنجليزية', sv_realestate:'عقارات', sv_company:'تأسيس شركات', sv_residency:'إقامة', sv_other:'أخرى',
@@ -163,6 +173,7 @@ const T = {
     l_email:'Email', l_language:'Preferred language', l_service:'Service type', l_contact:'Preferred contact method',
     l_desc:'Brief description', hint_desc:'(no ID numbers or passport data)',
     l_consent:'I agree that my data may be used to contact me about this request, per the', l_privacy:'privacy policy',
+    pay_note:'Consultations for international clients are paid — EGP 1,500, payment arranged over WhatsApp', pay_btn:'WhatsApp: 01515659071',
     send:'Send request', ok_title:'Request sent', ok_body:'Keep this reference number for follow-up:',
     ok_wa:'Continue on WhatsApp', foot:'Maalem Al-Qanoon — Law & Legal Consultancy · 6th of October, Giza · 01515659071',
     opt_ar:'Arabic', opt_en:'English', sv_realestate:'Real estate', sv_company:'Company formation', sv_residency:'Residency', sv_other:'Other',
