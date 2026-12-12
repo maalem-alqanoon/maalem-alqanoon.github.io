@@ -2,4 +2,3 @@ User-agent: *
 Allow: /
 
 Sitemap: https://maalem-alqanoon.github.io/sitemap.xml
-Sitemap: https://maalem-alqanoon.github.io/sitemap-site.xml
