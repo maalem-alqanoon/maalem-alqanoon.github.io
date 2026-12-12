@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Legal Cost Estimator for Egypt: Official Fees | Maalem Al-Qanoon</title>
-<meta name="description" content="Indicative official costs for buying property, forming a company, residence renewal, work permits, powers of attorney and cheque claims in Egypt, each figure with its source.">
+<meta name="description" content="Indicative costs for buying property, forming a company, residence renewal, work permits, powers of attorney and cheque claims in Egypt, each figure with its source.">
 <link rel="canonical" href="https://maalem-alqanoon.github.io/international/cost-estimator/">
 <link rel="alternate" hreflang="en" href="https://maalem-alqanoon.github.io/international/cost-estimator/">
 <link rel="alternate" hreflang="x-default" href="https://maalem-alqanoon.github.io/international/cost-estimator/">
 <meta property="og:title" content="Legal Cost Estimator for Egypt: Official Fees | Maalem Al-Qanoon">
-<meta property="og:description" content="Indicative official costs for buying property, forming a company, residence renewal, work permits, powers of attorney and cheque claims in Egypt, each figure with its source.">
+<meta property="og:description" content="Indicative costs for buying property, forming a company, residence renewal, work permits, powers of attorney and cheque claims in Egypt, each figure with its source.">
 <meta property="og:url" content="https://maalem-alqanoon.github.io/international/cost-estimator/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
@@ -99,7 +99,7 @@
 <div class="wrap">
 <div class="crumb"><a href="/">Home</a> / <a href="/international/">International</a> / Cost Estimator</div>
 <h1>Legal cost estimator for Egypt</h1>
-<p class="lead">An indicative estimate of the official costs of six common procedures, built from the published fee rules and the decisions that set them. Choose a procedure, enter the two or three details it asks for, and the page shows each cost line with the instrument it comes from. The figure at the end is a planning number, not a quote, and the office confirms the final amount in writing before anything is filed or paid.</p>
+<p class="lead">Choose a procedure to see fees based on a law or decree and which charges are assessed at filing. The office’s temporary-residence estimate is shown separately and is subject to change.</p>
 
 <div class="tool">
   <label for="proc">Procedure</label>
@@ -118,11 +118,11 @@
 <div id="out" aria-live="polite"></div>
 
 <h2>Where the figures come from</h2>
-<p>Every amount in the result carries its own source line. The rules behind them are: the transfer tax at 2.5 per cent of the disposal value under Article 42 of the Income Tax Law No. 91 of 2005, as amended by Law No. 151 of 2026; the fixed registration fee by area published by the Real Estate Registration and Notarisation Department; the General Authority for Investment and Free Zones fee table in its 2026 investor services guide; the work permit fees fixed by Minister of Labour Decree No. 279 of 2025; the notarisation fee for a case power of attorney published by the Real Estate Registration and Notarisation Department; the residence figures, which are the office’s current figures rather than a published decree; and the proportional court fee in Article 1 of the Fees Law No. 90 of 1944.</p>
+<p>Figures are shown for the property disposal tax, work permit and card fees, and the proportional court fee where the amounts can be tied to a law or decree. For other government fees, confirm the amount at filing. The non-tourist temporary-residence figures are the office’s current estimate, not a statutory tariff.</p>
 
 <h2>What the estimate does not include</h2>
 <ul>
-<li>Professional fees. These are quoted in writing after the documents are reviewed. The only published figure is the consultation fee for international clients, EGP 1,500.</li>
+<li>Professional fees for other legal work. Outside the temporary-residence estimate, these are quoted in writing after the documents are reviewed. The consultation fee for international clients is EGP 1,500.</li>
 <li>Costs the authority assesses at filing: survey, publication, administrative stamps, translation and authentication, and any fee the registry or the court adds by its own calculation.</li>
 <li>Anything that depends on the other side: negotiation, adjournments, appeals, or enforcement steps that only become necessary if the matter is contested.</li>
 </ul>
@@ -165,7 +165,9 @@
 .res td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700;color:#123f2f}
 .res .srcline{display:block;color:#6b7671;font-size:.8rem;font-weight:400;margin-top:3px}
 .res .tot td{background:#fdf8e9;font-weight:700;border-top:2px solid #b8912f}
-.res .assess td{color:#6b7671;font-size:.88rem}
+.res .assess td{color:#526059;font-size:.88rem}
+.res .assess td.n{white-space:normal;width:34%}
+.res .estimate-note{padding:8px 14px 10px;margin:0;font-size:.87rem;color:#526059}
 @media(max-width:560px){.tool .grid{grid-template-columns:1fr}}
 @media print{tr,.res{break-inside:avoid}.tool{break-inside:avoid}}
 </style>
@@ -173,19 +175,12 @@
 <script>
 (function(){
   var money = function(n){ return 'EGP ' + n.toLocaleString('en-US',{maximumFractionDigits:0}); };
-  var money2 = function(n){ return 'EGP ' + n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); };
 
   var SRC = {
     tax: 'Income Tax Law No. 91 of 2005, Article 42 (2.5% of the disposal value, no cap); Law No. 151 of 2026, in force 29 July 2026 (payment within 60 days, contract value as the basis unless the authority proves otherwise).',
-    reg: 'Real Estate Registration and Notarisation Department: the fixed fee by area currently applied under Law No. 114 of 1946 as amended by Law No. 9 of 2022, not a percentage of the price.',
-    regassess: 'Law No. 114 of 1946 as amended (Article 24 and the executive regulations): request fee, publication, survey and administrative charges assessed by the registry at filing.',
-    gafi: 'GAFI investor services guide 2026, company incorporation fee table, column for Law No. 72 of 2017.',
-    gafi2: 'GAFI investor services guide 2026, same table, column for Law No. 159 of 1981.',
     permit: 'Minister of Labour Decree No. 279 of 2025, Articles 18 to 23 (fees collected electronically in the foreigner\u2019s name).',
-    res: 'The office’s current figures, subject to change: a government fee of USD 150, a service fee of USD 75 and a legal fee of USD 20. They are the office’s figures, not a published decree, and the licence may not exceed one year.',
     resassess: 'Investment-linked residence is priced case by case on the documents; there is no fixed figure.',
-    restour: 'No figure is published here: the tourist residence fee is assessed at filing by the Passports, Immigration and Nationality Administration, and it is not the same as the figures quoted for temporary residence for non-tourism purposes.',
-    poa: 'Real Estate Registration and Notarisation Department, published fee for a general power of attorney in cases: EGP 30 plus EGP 1 for the Bar.',
+    restour: 'Confirm the amount with the Passports, Immigration and Nationality Administration.',
     poaassess: 'A power of attorney executed abroad is authenticated through the consular route; the mission sets its own fees.',
     court: 'Fees Law No. 90 of 1944, Article 1: proportional court fee of 2% up to EGP 250, 3% up to EGP 2,000, 4% up to EGP 4,000 and 5% above that, calculated on the value of the claim.',
     courtassess: 'The court adds other statutory charges, and enforcement fees arise separately if the judgment has to be enforced.'
@@ -200,13 +195,6 @@
     return f;
   }
 
-  function regFee(area){
-    if (area <= 100) return 500;
-    if (area <= 200) return 1000;
-    if (area <= 300) return 1500;
-    return 2000;
-  }
-
   function permitFee(year){
     if (year <= 1) return 6000;
     if (year <= 3) return 6000 + 1500 * (year - 1);
@@ -216,23 +204,13 @@
     return Math.min(f, 100000);
   }
 
-  function companyFees(cap){
-    var bar = Math.min(Math.max(cap * 0.01, 1000), 25000) + (cap >= 20000 ? 50 : 0);
-    var reg = 56;
-    var central = Math.min(cap * 0.0005, 10000);
-    var name = 100;
-    var copy = 600;
-    var practice = Math.min(Math.max(cap * 0.002, 24), 2000) + 200;
-    return {bar:bar, reg:reg, central:central, name:name, copy:copy, practice:practice};
-  }
-
   var INPUTS = {
-    property: '<div class="grid"><div><label for="area">Area in square metres</label><input id="area" type="number" min="10" max="100000" value="120" inputmode="numeric"></div><div><label for="price">Contract price in EGP</label><input id="price" type="number" min="10000" step="10000" value="3000000" inputmode="numeric"></div></div>',
-    company: '<div class="grid"><div class="full"><label for="cap">Issued capital in EGP</label><input id="cap" type="number" min="1000" step="10000" value="100000" inputmode="numeric"></div></div>',
+    property: '<div class="grid"><div class="full"><label for="price">Contract price in EGP</label><input id="price" type="number" min="0" step="any" inputmode="decimal"></div></div>',
+    company: '<p>Confirm the applicable fees for your legal form and incorporation route when you file.</p>',
     residence: '<div class="grid"><div class="full"><p style="margin:0;color:#5d6a63">The figures below are the office’s current figures for a temporary residence application for non-tourism purposes, not a published decree. Tourist residence is not included: its fee is assessed at filing. The licence may not exceed one year, so the figure is per application.</p></div></div>',
     permit: '<div class="grid"><div><label for="pyear">Permit year (1 = first application)</label><input id="pyear" type="number" min="1" max="20" value="1" inputmode="numeric"></div><div><label for="card">Card</label><select id="card"><option value="300">New permit card (EGP 300)</option><option value="500">Replacement card (EGP 500)</option></select></div></div>',
-    poa: '<div class="grid"><div class="full"><label for="mobile">Execution</label><select id="mobile"><option value="0">At a notary office (EGP 31)</option><option value="500">Mobile notary car (adds EGP 500)</option></select></div></div>',
-    cheque: '<div class="grid"><div class="full"><label for="claim">Value of the claim in EGP</label><input id="claim" type="number" min="1000" step="1000" value="150000" inputmode="numeric"></div></div>'
+    poa: '<p>Confirm the charge for the selected notarisation service at filing.</p>',
+    cheque: '<div class="grid"><div class="full"><label for="claim">Value of the claim in EGP</label><input id="claim" type="number" min="0" step="any" inputmode="decimal"></div></div>'
   };
 
   function row(label, amount, src, cls){
@@ -242,42 +220,35 @@
   function render(){
     var p = document.getElementById('proc').value;
     var out = document.getElementById('out');
-    var html = '', total = 0, hasTotal = true;
+    var html = '', total = 0;
+    if (p === 'property' || p === 'cheque') {
+      var amount = document.getElementById(p === 'property' ? 'price' : 'claim');
+      if (!amount.value.trim() || !Number.isFinite(Number(amount.value)) || Number(amount.value) <= 0) {
+        out.textContent = 'Enter a positive amount in EGP.';
+          return;
+      }
+    }
 
     if (p === 'property'){
-      var area = Number(document.getElementById('area').value || 0);
-      var price = Number(document.getElementById('price').value || 0);
-      var tax = price * 0.025, reg = regFee(area);
-      total = tax + reg;
-      html += row('Transfer tax on the disposal (legally imposed on the seller, and often allocated to the buyer by the contract)', money(tax), SRC.tax);
-      html += row('Registration fee, fixed by area (' + area + ' m&sup2;)', money(reg), SRC.reg);
-      html += '<tr class="assess"><td>Notarisation of the contract, publication, survey and administrative charges<span class="srcline">' + SRC.regassess + '</span></td><td class="n">assessed at filing</td></tr>';
-      html += '<tr class="tot"><td>Official cost of the known items</td><td class="n">' + money(total) + '</td></tr>';
+      var price = Number(document.getElementById('price').value);
+      var tax = price * 0.025;
+      html += row('Transfer tax on the disposal (legally imposed on the seller)', money(tax), SRC.tax);
+      html += row('Registration, survey, notarisation and administrative fees', 'assessed at filing', 'Confirm the applicable fees with the Real Estate Registration and Notarisation Department.', 'assess');
       html = '<div class="res"><h3>Buying and registering a property</h3><table>' + html + '</table></div>';
     }
     else if (p === 'company'){
-      var cap = Number(document.getElementById('cap').value || 0);
-      var f = companyFees(cap);
-      total = f.bar + f.reg + f.central + f.name + f.copy + f.practice;
-      html += row('Bar association approval (1% of capital, min 1,000, max 25,000, plus the EGP 50 stamp)', money(f.bar), SRC.gafi);
-      html += row('Commercial register entry', money(f.reg), SRC.gafi);
-      html += row('Central registry fee (0.5 per thousand, max 10,000)', money(f.central), SRC.gafi);
-      html += row('Trade name non-confusion certificate', money(f.name), SRC.gafi);
-      html += row('Certified copy of the contract and incorporation certificate', money(f.copy), SRC.gafi);
-      html += row('Practice certificate (annual subscription plus the certificate)', money(f.practice), SRC.gafi);
-      html += '<tr class="assess"><td>Under Law No. 159 of 1981 instead of Law No. 72 of 2017, the table adds contract notarisation at 0.25% (min 10, max 1,000), the merchants\u2019 syndicate fee and an incorporation fee<span class="srcline">' + SRC.gafi2 + '</span></td><td class="n">not included</td></tr>';
-      html += '<tr class="tot"><td>Official fees on the investment route</td><td class="n">' + money(total) + '</td></tr>';
+      html += row('Company incorporation and related fees', 'assessed at filing', 'Confirm with GAFI based on your legal form, the law under which you incorporate, and the services you need.', 'assess');
       html = '<div class="res"><h3>Forming a company</h3><table>' + html + '</table></div>';
     }
     else if (p === 'residence'){
       var usd = function(n){ return 'USD ' + n.toLocaleString('en-US',{maximumFractionDigits:0}); };
-      html += row('Government fee', usd(150), SRC.res);
-      html += row('Service fee', usd(75), SRC.res);
-      html += row('Legal fee', usd(20), SRC.res);
+      html += row('Government fee component (office estimate)', usd(150), '');
+      html += row('Service fee', usd(75), '');
+      html += row('Legal fee', usd(20), '');
       html += '<tr class="tot"><td>Temporary residence, per application (the licence may not exceed one year)</td><td class="n">' + usd(245) + '</td></tr>';
       html += '<tr class="assess"><td>Investment-linked residence<span class="srcline">' + SRC.resassess + '</span></td><td class="n">assessed on the documents</td></tr>';
       html += '<tr class="assess"><td>Tourist residence<span class="srcline">' + SRC.restour + '</span></td><td class="n">assessed at filing</td></tr>';
-      html = '<div class="res"><h3>Temporary residence</h3><table>' + html + '</table></div>';
+      html = '<div class="res"><h3>Temporary residence</h3><p class="estimate-note">Office estimate for a non-tourist application. Subject to change; not a published tariff.</p><table>' + html + '</table></div>';
     }
     else if (p === 'permit'){
       var yr = Number(document.getElementById('pyear').value || 1);
@@ -291,12 +262,9 @@
       html = '<div class="res"><h3>Work permit</h3><table>' + html + '</table></div>';
     }
     else if (p === 'poa'){
-      var mob = Number(document.getElementById('mobile').value || 0);
-      total = 31 + mob;
-      html += row('General power of attorney in cases, notarised in Egypt', money(31), SRC.poa);
-      if (mob) html += row('Mobile notary car', money(mob), 'Ministry of Justice mobile notarisation service, published fee.');
-      html += '<tr class="assess"><td>Power of attorney executed abroad, with authentication<span class="srcline">' + SRC.poaassess + '</span></td><td class="n">assessed by the mission</td></tr>';
-      html += '<tr class="tot"><td>Official fee inside Egypt</td><td class="n">' + money(total) + '</td></tr>';
+      html += row('General power of attorney in cases, notarised in Egypt', 'assessed at filing', 'Confirm the fee with the notary office.', 'assess');
+      html += row('Mobile notary service', 'assessed at filing', 'Confirm the current charge when arranging the service.', 'assess');
+      html += row('Power of attorney executed abroad, with authentication', 'assessed by the mission', SRC.poaassess, 'assess');
       html = '<div class="res"><h3>Power of attorney</h3><table>' + html + '</table></div>';
     }
     else {
@@ -309,7 +277,7 @@
       html = '<div class="res"><h3>Claim on a cheque or a debt</h3><table>' + html + '</table></div>';
     }
 
-    html += '<p class="hint" style="margin:6px 0 0">Professional fees are not included in any figure above. They are quoted in writing after the documents are reviewed, and the consultation fee for international clients is EGP 1,500.</p>';
+    html += '<p class="hint" style="margin:6px 0 0">The office’s temporary-residence estimate includes the legal fee shown in that estimate. Fees for other legal work are quoted separately in writing. The consultation fee for international clients is EGP 1,500.</p>';
     out.innerHTML = html;
   }
 
