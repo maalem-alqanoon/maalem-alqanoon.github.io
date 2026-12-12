@@ -242,13 +242,13 @@
     }
     else if (p === 'residence'){
       var usd = function(n){ return 'USD ' + n.toLocaleString('en-US',{maximumFractionDigits:0}); };
-      html += row('Government fee component (office estimate)', usd(150), '');
+      html += row('Government fee', 'confirmed at filing', 'The authority confirms the current fee.', 'assess');
       html += row('Service fee', usd(75), '');
       html += row('Legal fee', usd(20), '');
-      html += '<tr class="tot"><td>Temporary residence, per application (the licence may not exceed one year)</td><td class="n">' + usd(245) + '</td></tr>';
+      html += '<tr class="tot"><td>Current office package price per non-tourist application (the licence may not exceed one year)</td><td class="n">' + usd(245) + '</td></tr>';
       html += '<tr class="assess"><td>Investment-linked residence<span class="srcline">' + SRC.resassess + '</span></td><td class="n">assessed on the documents</td></tr>';
       html += '<tr class="assess"><td>Tourist residence<span class="srcline">' + SRC.restour + '</span></td><td class="n">assessed at filing</td></tr>';
-      html = '<div class="res"><h3>Temporary residence</h3><p class="estimate-note">Office estimate for a non-tourist application. Subject to change; not a published tariff.</p><table>' + html + '</table></div>';
+      html = '<div class="res"><h3>Temporary residence</h3><p class="estimate-note">This is the office’s current package price, not a government tariff. The total may change once the authority confirms its current fee at filing.</p><table>' + html + '</table></div>';
     }
     else if (p === 'permit'){
       var yr = Number(document.getElementById('pyear').value || 1);
