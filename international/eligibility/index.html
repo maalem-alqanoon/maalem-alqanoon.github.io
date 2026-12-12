@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Legal Eligibility Checker for Egypt | Maalem Al-Qanoon</title>
+<meta name="description" content="A short guided questionnaire that returns the documents you are likely to need and the questions to raise, for property, companies, work, residence, family and disputes in Egypt.">
+<link rel="canonical" href="https://maalem-alqanoon.github.io/international/eligibility/">
+<link rel="alternate" hreflang="en" href="https://maalem-alqanoon.github.io/international/eligibility/">
+<link rel="alternate" hreflang="x-default" href="https://maalem-alqanoon.github.io/international/eligibility/">
+<meta property="og:title" content="Legal Eligibility Checker for Egypt | Maalem Al-Qanoon">
+<meta property="og:description" content="A short guided questionnaire that returns the documents you are likely to need and the questions to raise, for property, companies, work, residence, family and disputes in Egypt.">
+<meta property="og:url" content="https://maalem-alqanoon.github.io/international/eligibility/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Maalem Al-Qanoon">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+
+
+<style>
+  :root{--green:#123f2f;--gold:#b8912f;--ink:#1d2b26;--line:#dcd8cc;--bg:#f7f5ee}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:#fff;line-height:1.75}
+  a{color:#155e46}
+  .top{background:#0f3528;color:#fff;padding:13px 0}
+  .wrap{max-width:860px;margin:0 auto;padding:0 18px}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .brand{font-family:'Cairo',sans-serif;font-weight:800;color:#fff;text-decoration:none;font-size:1.08rem;white-space:nowrap}
+  .brand i{color:var(--gold);font-style:normal}
+  .top nav{display:flex;gap:14px;flex-wrap:wrap;font-size:.94rem;align-items:center}
+  .top nav a{color:#e7efe9;text-decoration:none}
+  .top nav a:hover{color:var(--gold)}
+  .langbtn{border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:4px 12px;color:#fff !important;font-weight:700}
+  .crumb{font-size:.88rem;color:#5d6a63;padding:14px 0 0}
+  .crumb a{text-decoration:none}
+  h1{font-family:'Cairo',sans-serif;color:var(--green);font-size:1.8rem;line-height:1.35;margin:10px 0 8px}
+  .lead{font-size:1.02rem;color:#3c4a44;margin:0 0 6px}
+  .meta{color:#5d6a63;font-size:.88rem;margin-bottom:16px}
+  h2{font-family:'Cairo',sans-serif;color:var(--green);font-size:1.25rem;margin:28px 0 8px;scroll-margin-top:16px}
+  h3{font-family:'Cairo',sans-serif;color:#1d4a3a;font-size:1.04rem;margin:16px 0 6px}
+  p{margin:9px 0}
+  ul,ol{margin:9px 0;padding-inline-start:22px}
+  li{margin:5px 0}
+  .hero{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:26px 22px;margin:18px 0 8px}
+  .hero h1{margin-top:0}
+  .hero .sub{color:#4d5a54;margin:6px 0 16px}
+  .btns{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;text-decoration:none;border-radius:999px;padding:11px 20px;font-weight:700;font-family:'Cairo',sans-serif;font-size:.98rem}
+  .btn.primary{background:var(--green);color:#fff}
+  .btn.gold{background:var(--gold);color:#fff}
+  .btn.ghost{background:#fff;border:1px solid var(--line);color:var(--green)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .card h3{margin-top:0}
+  .card p{color:#4d5a54;font-size:.95rem}
+  .card.soon{background:#faf9f5;border-style:dashed}
+  .card .tag{display:inline-block;font-size:.78rem;border-radius:999px;padding:1px 9px;background:#fdf8e9;border:1px solid #e6d6a8;color:#7a5f14;margin-bottom:6px}
+  .why{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0}
+  .why ul{margin:6px 0}
+  .box{background:#fdf8e9;border:1px solid var(--gold);border-radius:12px;padding:14px 16px;margin:16px 0}
+  .note{background:#fff;border-inline-start:4px solid var(--gold);padding:12px 16px;border-radius:8px;margin:16px 0;font-size:.95rem}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.95rem}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
+  th{background:#eef3ef;color:var(--green)}
+  .src{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:24px 0;font-size:.92rem}
+  .src h2{margin-top:0;font-size:1.08rem}
+  .src small{color:#6b7770}
+  .cta{background:var(--green);color:#fff;border-radius:16px;padding:20px;margin:24px 0}
+  .cta h2{color:#fff;margin-top:0}
+  .cta a.btn{background:var(--gold);color:#fff}
+  .rel{display:grid;gap:10px;margin:14px 0 24px}
+  .rel a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--green);font-weight:600}
+  .rel a span{display:block;color:#5d6a63;font-weight:400;font-size:.9rem;margin-top:2px}
+  footer{background:#0f3528;color:#d7e3da;margin-top:30px;padding:22px 0;font-size:.9rem}
+  footer a{color:#ecd48f;text-decoration:none}
+  footer .row{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <a class="brand" href="/international/"><i>&#9878;</i> Maalem Al-Qanoon</a>
+  <nav><a href="/international/">Home</a>
+      <a href="/international/#services">Services</a>
+      <a href="/international/consult/">Consultation</a>
+      <a href="/international/privacy/">Privacy</a>
+      <a href="/international/ar/" class="langbtn">العربية</a></nav>
+</div></div>
+<div class="wrap">
+<div class="crumb"><a href="/">Home</a> / <a href="/international/">International</a> / Eligibility Checker</div>
+<h1>Legal eligibility checker</h1>
+<p class="lead">Answer five short questions and the page returns the documents you are likely to need, the questions worth raising before you file, and the guide that covers the procedure. It is a preparation aid built from the published rules, not an assessment of your case.</p>
+
+<div class="note" style="margin-bottom:16px"><b>It is not a legal opinion.</b> The checker does not confirm eligibility, does not decide an application, and does not replace a review of your documents. The authority that decides is named in each result; a file can be refused for reasons this page cannot see.</div>
+
+<div class="tool">
+  <div class="grid">
+    <div><label for="nat">Your nationality</label>
+      <select id="nat"><option value="eg">Egyptian</option><option value="ar">Arab national</option><option value="other">Other nationality</option></select></div>
+    <div><label for="where">Where you are now</label>
+      <select id="where"><option value="out">Outside Egypt</option><option value="visit">In Egypt on a visit</option><option value="res">In Egypt with residence</option></select></div>
+    <div><label for="purpose">What you want to do</label>
+      <select id="purpose">
+        <option value="property">Buy or register a property</option>
+        <option value="company">Form or join a company</option>
+        <option value="work">Work in Egypt</option>
+        <option value="residence">Live in Egypt on residence</option>
+        <option value="family">A family matter</option>
+        <option value="dispute">A dispute or a debt</option>
+        <option value="sign">Sign documents from abroad</option>
+      </select></div>
+    <div><label for="hold">What you already have</label>
+      <select id="hold"><option value="none">Nothing yet</option><option value="prop">A property in Egypt</option><option value="shares">Shares in an Egyptian company</option><option value="job">A job offer or an employer</option><option value="spouse">A spouse or a parent in Egypt</option></select></div>
+    <div class="full"><label for="family">Is anyone coming with you?</label>
+      <select id="family"><option value="no">No, just me</option><option value="yes">A spouse or minor children</option></select></div>
+  </div>
+</div>
+
+<div id="out" aria-live="polite"></div>
+
+<h2>How to use the result</h2>
+<p>Work through the documents list first, because most delays come from a document that was issued in the wrong form or was never authenticated. Then read the questions: they are the points where a file usually turns, and the answers decide which route applies. If two routes are open, the guide for each one sets out the difference.</p>
+
+<div class="box">
+<h3>General legal awareness</h3>
+<p>This page explains the framework for general information. It is not legal advice on a specific case, it does not confirm that you are eligible for anything, and it does not replace a review of your documents. Rules and procedures change; confirm the current position before you pay, sign, or file.</p>
+</div>
+
+<p class="meta" style="margin-top:14px">Last reviewed: 12 December 2026</p>
+
+<div class="cta">
+  <h2>Talk to us about your matter</h2>
+  <p>Send a short description and the documents you have, and we will tell you what the file still needs.</p>
+  <a class="btn" href="/international/consult/">Request a consultation</a>
+  <a class="btn ghost" style="background:#fff;color:#123f2f;margin-inline-start:8px" href="https://wa.me/201515659071" target="_blank" rel="noopener">Message us on WhatsApp</a>
+</div>
+
+<h2>Related pages</h2>
+<div class="rel">
+<a href="/international/property/">Property &amp; Real Estate Law<span>The ownership limits and the registration route.</span></a>
+<a href="/international/company/">Company Formation &amp; Investment<span>The legal forms and the approvals.</span></a>
+<a href="/international/residency/">Immigration &amp; Residency<span>The residence categories and their conditions.</span></a>
+<a href="/international/work-permits/">Work Permits<span>The permit, the ratio and the reporting duties.</span></a>
+<a href="/international/faq/">Frequently Asked Questions<span>Short sourced answers across all areas.</span></a>
+<a href="/international/cost-estimator/">Legal Cost Estimator<span>What the official fees come to.</span></a>
+<a href="/international/knowledge/">Legal Knowledge Centre<span>The guides behind each answer.</span></a>
+<a href="/international/document-review/">Document Review Request<span>Have your documents checked before you file.</span></a>
+</div>
+
+<style>
+.tool{background:#f4f6f4;border:1px solid #dfe5e0;border-radius:12px;padding:16px;margin:0 0 18px}
+.tool label{display:block;font-weight:700;color:#123f2f;font-size:.95rem;margin:0 0 6px}
+.tool select{width:100%;padding:11px 12px;border:1px solid #cfd8d1;border-radius:9px;font:inherit;background:#fff;color:#1c1c1c}
+.tool .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tool .grid .full{grid-column:1 / -1}
+.card{border:1px solid #dfe5e0;border-radius:12px;padding:0;margin:0 0 16px;overflow:hidden}
+.card h3{margin:0;padding:12px 14px;background:#123f2f;color:#fff;font-size:1rem}
+.card .in{padding:12px 14px}
+.card h4{margin:12px 0 6px;font-size:.95rem;color:#123f2f}
+.card h4:first-child{margin-top:0}
+.card ul{margin:0 0 4px;padding-inline-start:18px}
+.card li{margin-bottom:4px;font-size:.95rem}
+.card .src{color:#6b7671;font-size:.82rem;margin-top:8px;border-top:1px solid #eef1ee;padding-top:8px}
+@media(max-width:560px){.tool .grid{grid-template-columns:1fr}}
+</style>
+
+<script>
+(function(){
+  var D = {
+    property: {
+      title: 'Buy or register a property',
+      docs: [
+        'Passport and a copy of the entry stamp or visa.',
+        'Proof that the price was paid by transfer from abroad, for a non-Egyptian buyer (required since 26 March 2024).',
+        'The seller\u2019s registered title deed and a recent certificate of dealings over the unit.',
+        'The sale contract, in Arabic, and a certified translation if it was signed in another language.',
+        'The registration application and the survey statement for the unit.',
+        'A power of attorney, if either side is signing through an agent.'
+      ],
+      qs: [
+        'Is the unit already registered, or is it held on an unregistered contract? The route differs.',
+        'How many properties does the buyer already own in Egypt? The limit is two for private residence, each up to 4,000 square metres.',
+        'Was the price paid from outside Egypt through a bank? The registry will not complete a foreign buyer\u2019s file without that proof.',
+        'Is the property an antiquity, or inside a restricted area? Both take the file outside the ordinary route.',
+        'Is the buyer relying on the five-year disposal lock exemption? That needs an authorisation before sale.'
+      ],
+      link: ['/international/property/', 'Property &amp; Real Estate Law'],
+      law: 'Law No. 230 of 1996; Real Estate Registration and Notarisation Department circular of 25 March 2024; Law No. 114 of 1946 as amended.'
+    },
+    company: {
+      title: 'Form or join a company',
+      docs: [
+        'Passport copies of the foreign shareholders, authenticated.',
+        'The proposed trade name and a non-confusion certificate.',
+        'The articles of association and the capital structure.',
+        'Proof of the registered address and the lease of the premises.',
+        'The activity licence required for the activity, where the activity needs one.',
+        'A bank certificate of deposit of the capital, where the form requires it.'
+      ],
+      qs: [
+        'Which legal form fits the activity: a limited liability company, a joint stock company, a branch or a representative office?',
+        'Is the activity restricted to Egyptian ownership, or does it need a specific approval?',
+        'Will the company employ foreign staff? The ratio and the work permits follow the licensing route.',
+        'Is the project seeking the Golden License, or an ordinary licence? The approval route differs.',
+        'Who signs for the company, and is that authority documented in the articles?'
+      ],
+      link: ['/international/company/', 'Company Formation &amp; Investment'],
+      law: 'Investment Law No. 72 of 2017 as amended; Companies Law No. 159 of 1981; GAFI investor services guide 2026.'
+    },
+    work: {
+      title: 'Work in Egypt',
+      docs: [
+        'Passport, a valid entry permission and a residence for the purpose of work.',
+        'The employment contract, or the assignment letter for a specific task.',
+        'Attested evidence of at least three years\u2019 experience matching the occupation.',
+        'The employer\u2019s incorporation documents and activity licence.',
+        'The work permit application and the fee receipt.',
+        'The two Egyptian assistants designated for training, where the establishment employs foreign experts.'
+      ],
+      qs: [
+        'Has the employer checked the foreign-worker ratio against the right base for its licence?',
+        'Is the role a genuine post, or a task of fourteen days or less? The fee and the route differ.',
+        'Does the nationality qualify for the reciprocity exemption from the permit fee?',
+        'Is the residence being changed to the purpose of work at the same time, or later?',
+        'Who files the half-yearly return to the ministry in January and July?'
+      ],
+      link: ['/international/work-permits/', 'Work Permits'],
+      law: 'Labour Law No. 14 of 2025, Articles 69 to 74; Minister of Labour Decree No. 279 of 2025.'
+    },
+    residence: {
+      title: 'Live in Egypt on residence',
+      docs: [
+        'Passport with the entry stamp, and any earlier residence permits.',
+        'The document proving the basis of the residence: ownership, investment, employment, study, marriage or family.',
+        'Proof of address in Egypt.',
+        'The medical certificate and the security clearance where the category requires them.',
+        'The fee receipt and the residence card application.',
+        'Authenticated and translated foreign civil-status documents, where the basis is family.'
+      ],
+      qs: [
+        'Which category is being applied for, and does the document prove it on its own?',
+        'If the basis is property, is the ownership registered and does the value meet the threshold?',
+        'Has any previous residence expired, and is there an overstay to regularise first?',
+        'Are dependants included, and are their documents filed with the main application?',
+        'Is the application being made inside Egypt, or does it need an entry visa first?'
+      ],
+      link: ['/international/residency/', 'Immigration &amp; Residency'],
+      law: 'Law No. 89 of 1960 as amended; Minister of Interior Decisions No. 977 and No. 1888 of 2023; Investment Law No. 72 of 2017, Article 3.'
+    },
+    family: {
+      title: 'A family matter',
+      docs: [
+        'The marriage certificate, authenticated and translated if issued abroad.',
+        'Identity documents of both spouses, and the Egyptian spouse\u2019s national identity card where relevant.',
+        'Birth certificates for children, and custody or guardianship documents.',
+        'Any earlier court decision on divorce, custody or maintenance, with a certified translation.',
+        'Proof of the residence basis of the foreign party.',
+        'A power of attorney if a lawyer is filing on your behalf.'
+      ],
+      qs: [
+        'Which law governs the marriage or the divorce: the Egyptian personal status rules, or the law of the nationality of the parties?',
+        'Was the marriage registered in Egypt, and does the document prove it?',
+        'Is the dispute about custody, maintenance, or both, and in which court?',
+        'Does the foreign party need a translation and authentication chain before filing?',
+        'Is there an existing foreign decision that would need recognition in Egypt first?'
+      ],
+      link: ['/international/faq/', 'Frequently Asked Questions'],
+      law: 'Egyptian personal status law applies by nationality under the conflict rules in the Civil Code, Articles 11 to 14; family courts under Law No. 10 of 2004.'
+    },
+    dispute: {
+      title: 'A dispute or a debt',
+      docs: [
+        'The cheque or the contract, in original.',
+        'The bank statement of non-payment for a cheque, obtained within the presentation period.',
+        'The written demand and proof of delivery.',
+        'Invoices, delivery notes and correspondence.',
+        'Any foreign judgment or award, with proof of service and finality.',
+        'A power of attorney for the lawyer who will file.'
+      ],
+      qs: [
+        'Was the cheque presented within six months, or eight if it was drawn abroad?',
+        'Is the debtor inside Egypt with assets that can be attached?',
+        'Is a settlement preferable to a criminal complaint, given that settlement ends the criminal case?',
+        'Has a foreign judgment already been obtained, and does reciprocity apply?',
+        'Is the claim still within the one-year prescription for a cheque?'
+      ],
+      link: ['/international/bounced-cheques/', 'Bounced Cheques in Egypt'],
+      law: 'Commercial Code No. 17 of 1999, Articles 503, 504, 518, 531 and 534; Civil and Commercial Procedure Code No. 13 of 1968, Articles 296 to 300.'
+    },
+    sign: {
+      title: 'Sign documents from abroad',
+      docs: [
+        'The document to be signed, in the form the receiving office requires.',
+        'Passport or national identity document of the principal.',
+        'Proof of capacity, if signing as an agent, a director or a guardian.',
+        'The Arabic text, or a certified translation.',
+        'The consular appointment or the local notary appointment.',
+        'The authentication chain: the foreign ministry of the country of execution, then the Egyptian mission.'
+      ],
+      qs: [
+        'Which act is being authorised? Sale, mortgage, settlement, acknowledgment, arbitration and pleading each need a special power.',
+        'Is a general power enough for the act, or does it fall outside acts of administration?',
+        'Will the receiving office accept a power executed abroad, and with which authentication?',
+        'Is an apostille being relied on? Egypt is not a party to the Apostille Convention.',
+        'Should the power be limited by purpose and by date?'
+      ],
+      link: ['/international/power-of-attorney/', 'Powers of Attorney'],
+      law: 'Civil Code No. 131 of 1948, Articles 699 to 702; Notarisation Law No. 68 of 1947.'
+    }
+  };
+
+  function extra(nat, where, hold, family){
+    var out = [];
+    if (nat === 'other' && where !== 'out') out.push('As a non-Egyptian inside Egypt, check that your entry permission allows the step you are planning. A visit entry does not allow work, and it does not become a residence by itself.');
+    if (nat === 'other' && where === 'out') out.push('A step that needs a signature in Egypt is usually done through a power of attorney executed and authenticated in your own country. Start with that, because it takes the longest.');
+    if (where === 'visit') out.push('A visit entry is time-limited. If the procedure needs more than the remaining days, plan the residence step first rather than overstaying.');
+    if (hold === 'prop') out.push('You already hold property in Egypt: keep the registered deed and the payment proof together, because the same documents are used for a residence file and for a later sale.');
+    if (hold === 'shares') out.push('You already hold shares in an Egyptian company: the company file, the commercial register extract and the tax card are usually requested with any investor residence application.');
+    if (hold === 'job') out.push('You already have an employer: the work permit has to be issued before you start, and the residence is a separate step afterwards.');
+    if (hold === 'spouse') out.push('You have a spouse or a parent in Egypt: the family link can support a residence application, but it does not issue one automatically.');
+    if (family === 'yes') out.push('Dependants: gather their birth and marriage certificates early, authenticated and translated, because they are filed with the main application.');
+    return out;
+  }
+
+  function render(){
+    var nat = document.getElementById('nat').value,
+        where = document.getElementById('where').value,
+        purpose = document.getElementById('purpose').value,
+        hold = document.getElementById('hold').value,
+        family = document.getElementById('family').value;
+    var d = D[purpose];
+    var html = '<div class="card"><h3>' + d.title + '</h3><div class="in">';
+    html += '<h4>Documents you are likely to need</h4><ul>' + d.docs.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>';
+    html += '<h4>Questions to raise before you file</h4><ul>' + d.qs.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>';
+    var ex = extra(nat, where, hold, family);
+    if (ex.length) html += '<h4>Points that follow from your answers</h4><ul>' + ex.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>';
+    html += '<h4>Read next</h4><p style="margin:0"><a href="' + d.link[0] + '">' + d.link[1] + '</a></p>';
+    html += '<div class="src">Framework: ' + d.law + '</div>';
+    html += '</div></div>';
+    html += '<p class="hint" style="margin:0">This is a preparation list, not a decision. The authority named in the guide decides the application.</p>';
+    document.getElementById('out').innerHTML = html;
+  }
+
+  ['nat','where','purpose','hold','family'].forEach(function(id){
+    document.getElementById(id).addEventListener('change', render);
+  });
+  render();
+})();
+</script>
+
+</div>
+<footer><div class="wrap">
+  <div class="row">
+    <div><b>Maalem Al-Qanoon — Law &amp; Legal Consultancy</b><br>6th of October City, Giza, Egypt · Daily except Friday, 6–10 pm</div>
+    <div>WhatsApp <a href="https://wa.me/201515659071">01515659071</a><br><a href="/international/consult/">Consultation</a> · <a href="/international/privacy/">Privacy &amp; data retention</a> · <a href="/">Arabic site</a></div>
+  </div>
+  <p style="margin:14px 0 0;font-size:.85rem;color:#a9bcb1">This page is general legal awareness, not legal advice on a specific case. Rules and procedures change; confirm the current position before you commit money or sign.</p>
+</div></footer>
+</body>
+</html>
