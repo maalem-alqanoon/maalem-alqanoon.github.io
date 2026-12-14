@@ -145,7 +145,7 @@ const T = {
 
 let lang = 'ar';
 const $ = (s) => document.querySelector(s);
-const page = location.pathname;
+const page = (new URLSearchParams(location.search).get('ref') || location.pathname).slice(0, 200);
 
 function applyLang(next) {
   lang = next;
