@@ -126,3 +126,6 @@ details.q{background:#fff;border:1px solid var(--line);border-radius:14px;paddin
 /* mobile menu: language as its own item, international section separate */
 .mnav a.men{color:#e6c877!important;font-weight:800;letter-spacing:.02em}
 .langchip.en{background:none!important;border:1.5px solid #b8912f;color:#b8912f!important}
+/* English header CTA: short label on phones so it never clips */
+.bs{display:none}
+@media(max-width:560px){.bl{display:none}.bs{display:inline}}
