@@ -123,3 +123,6 @@ details.q{background:#fff;border:1px solid var(--line);border-radius:14px;paddin
 .fb .fbbtn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#c8a24a,#dfbf6a);color:#061c16;font:800 15.5px Cairo,sans-serif;padding:12px 22px;border-radius:12px;text-decoration:none;border:1px solid #a98730;box-shadow:0 3px 0 #8f6f22}
 .fb .fbbtn:hover{filter:brightness(1.04)}
 .fb .fbbtn::before{content:"★";color:#061c16}
+/* mobile menu: language as its own item, international section separate */
+.mnav a.men{color:#e6c877!important;font-weight:800;letter-spacing:.02em}
+.langchip.en{background:none!important;border:1.5px solid #b8912f;color:#b8912f!important}
