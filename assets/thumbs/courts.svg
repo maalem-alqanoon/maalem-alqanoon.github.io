@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="باركود الجلسات">
+  <rect width="96" height="96" rx="18" fill="#123f2f"/>
+  <g fill="#b8912f">
+    <rect x="18" y="26" width="6" height="44"/>
+    <rect x="28" y="26" width="3" height="44"/>
+    <rect x="35" y="26" width="6" height="44"/>
+    <rect x="45" y="26" width="3" height="44"/>
+    <rect x="52" y="26" width="6" height="44"/>
+    <rect x="62" y="26" width="3" height="44"/>
+    <rect x="69" y="26" width="6" height="44"/>
+  </g>
+  <rect x="18" y="18" width="14" height="4" fill="#e6c877"/>
+  <rect x="18" y="74" width="57" height="4" fill="#e6c877"/>
+</svg>
